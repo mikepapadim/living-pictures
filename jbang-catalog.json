@@ -1,0 +1,10 @@
+{
+  "catalogs": {},
+  "aliases": {
+    "living": {
+      "script-ref": "LivingPictures.java",
+      "description": "Cells in Java on the GPU grow into creatures, and heal when you cut them. Quarkus, jitNN, TornadoVM"
+    }
+  },
+  "templates": {}
+}

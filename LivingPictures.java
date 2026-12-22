@@ -1,0 +1,40 @@
+///usr/bin/env -S -u TORNADOVM_HOME jbang "$0" "$@" ; exit $?
+//JAVA 25+
+//DESCRIPTION Cells in Java on the GPU grow into creatures, and heal when you cut them. Quarkus, jitNN, TornadoVM.
+//DEPS io.quarkus:quarkus-bom:4.0.1@pom
+//DEPS io.quarkus:quarkus-rest-jackson
+//DEPS io.quarkus:quarkus-websockets-next
+//DEPS ai.beestream:jitnn-nn:0.3.0
+//DEPS io.github.beehive-lab:tornado-api:8.3.1-jdk22plus
+//DEPS io.github.beehive-lab:tornado-runtime:8.3.1-jdk22plus
+//DEPS io.github.beehive-lab:tornado-drivers-cuda:8.3.1-jdk22plus
+//DEPS io.github.beehive-lab:tornado-drivers-metal:8.3.1-jdk22plus
+//DEPS io.github.beehive-lab:tornado-cublas:8.3.1-jdk22plus
+//DEPS io.github.beehive-lab:tornado-cudnn:8.3.1-jdk22plus
+//DEPS io.github.beehive-lab:tornado-mlx:8.3.1-jdk22plus
+//SOURCES src/main/java/demo/living/Main.java
+//SOURCES src/main/java/demo/living/Creatures.java
+//SOURCES src/main/java/demo/living/Cells.java
+//SOURCES src/main/java/demo/living/Training.java
+//SOURCES src/main/java/demo/living/World.java
+//SOURCES src/main/java/demo/living/Garden.java
+//SOURCES src/main/java/demo/living/GardenSocket.java
+//SOURCES src/main/java/demo/living/GardenApi.java
+//FILES application.properties=src/main/resources/application.properties
+//FILES living.safetensors=src/main/resources/living.safetensors
+//FILES creatures/butterfly.png=src/main/resources/creatures/butterfly.png
+//FILES creatures/fish.png=src/main/resources/creatures/fish.png
+//FILES creatures/gecko.png=src/main/resources/creatures/gecko.png
+//FILES creatures/hibiscus.png=src/main/resources/creatures/hibiscus.png
+//FILES creatures/ladybug.png=src/main/resources/creatures/ladybug.png
+//FILES creatures/octopus.png=src/main/resources/creatures/octopus.png
+//FILES creatures/parrot.png=src/main/resources/creatures/parrot.png
+//FILES creatures/turtle.png=src/main/resources/creatures/turtle.png
+//FILES code/Cells.java=src/main/java/demo/living/Cells.java
+//FILES code/World.java=src/main/java/demo/living/World.java
+//FILES code/Training.java=src/main/java/demo/living/Training.java
+//FILES META-INF/resources/index.html=src/main/resources/META-INF/resources/index.html
+//FILES META-INF/resources/style.css=src/main/resources/META-INF/resources/style.css
+//FILES META-INF/resources/app.js=src/main/resources/META-INF/resources/app.js
+//COMPILE_OPTIONS -parameters
+//RUNTIME_OPTIONS --enable-native-access=ALL-UNNAMED -XX:MaxDirectMemorySize=16g

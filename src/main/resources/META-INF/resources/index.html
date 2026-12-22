@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Living Pictures</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Living Pictures</h1>
+  <p>Every dot is a cell that sees only its neighbours. Together they grow a creature, and heal it.</p>
+</header>
+<main>
+  <canvas id="world" aria-label="The world. Drag to cut, click to plant"></canvas>
+  <p id="hint" role="status">Loading the network</p>
+  <div class="code" id="panel" hidden>
+    <div class="tabs" role="tablist"><button role="tab" data-tab="rule" aria-selected="true">The rule</button><button role="tab" data-tab="world" aria-selected="false">The world</button><button role="tab" data-tab="training" aria-selected="false">Training</button></div>
+    <pre id="code" tabindex="0"></pre>
+  </div>
+</main>
+<nav>
+  <div class="tools" id="tools"><button id="knife" aria-pressed="true"><i></i>Cut</button></div>
+  <div class="tools"><button id="all">Plant all</button><button id="clear">Clear</button><button id="pause" aria-pressed="false">Pause</button><button id="fast" aria-pressed="false">Fast</button><button id="dots" aria-pressed="false">Show cells</button><button id="show" aria-pressed="false">Show the code</button></div>
+</nav>
+<div id="server" class="server" aria-live="polite"><b id="server-name">Quarkus</b><span id="server-facts">connecting</span><span id="speed"></span></div>
+<footer>Creatures from <a href="https://github.com/googlefonts/noto-emoji">Noto Emoji</a>, Apache License 2.0. The idea is from <a href="https://distill.pub/2020/growing-ca">Growing Neural Cellular Automata</a>.</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
