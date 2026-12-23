@@ -45,6 +45,13 @@ You need Linux x86-64, an NVIDIA GPU and its driver, and the CUDA toolkit 12.6 o
 The first run builds the demo and records an [AOT cache](https://openjdk.org/jeps/514). Later runs start from that cache. It needs
 JDK 25 on the `PATH` or in `JAVA_HOME`. `./run.sh --plain` starts without the cache.
 
+| Median of 5 starts, RTX 3070, JDK 25.0.2 | Without | With |
+|---|---:|---:|
+| The page answers | 523 ms | 164 ms |
+| The cells live on the GPU | 2.5 s | 1.7 s |
+
+The page shows these times for its own start. The kernels are still compiled for the GPU at each start; the cache does not cover them.
+
 ## Try
 
 1. **Plant something.** Choose a creature and click on the ground.
