@@ -13,6 +13,7 @@
 //DEPS io.github.beehive-lab:tornado-cudnn:8.3.1-jdk22plus
 //DEPS io.github.beehive-lab:tornado-mlx:8.3.1-jdk22plus
 //SOURCES src/main/java/demo/living/Main.java
+//SOURCES src/main/java/demo/living/Start.java
 //SOURCES src/main/java/demo/living/Creatures.java
 //SOURCES src/main/java/demo/living/Cells.java
 //SOURCES src/main/java/demo/living/Training.java

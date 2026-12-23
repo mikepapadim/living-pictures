@@ -1,7 +1,6 @@
 package demo.living;
 
 import java.io.IOException;
-import java.lang.management.ManagementFactory;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Map;
@@ -20,7 +19,7 @@ import org.jboss.logging.Logger;
 @Path("/api")
 public class GardenApi {
 
-    public record Server(String version, int java, long pid, long startMillis, int width, int height, List<String> creatures) {
+    public record Server(String version, int java, long pid, long startMillis, long gpuMillis, boolean aotCache, int width, int height, List<String> creatures) {
     }
 
     private static volatile long startMillis;
@@ -32,7 +31,7 @@ public class GardenApi {
     int port;
 
     void started(@Observes StartupEvent event) {
-        startMillis = System.currentTimeMillis() - ManagementFactory.getRuntimeMXBean().getStartTime();
+        startMillis = Start.millis();
         var log = Logger.getLogger("Quarkus");
         log.infof("Quarkus %s is running on Java %d, started in %d ms", server().version(), server().java(), startMillis);
         log.infof("open http://localhost:%d", port);
@@ -41,7 +40,7 @@ public class GardenApi {
     @GET
     @Path("/server")
     public Server server() {
-        return new Server(Quarkus.class.getPackage().getImplementationVersion(), Runtime.version().feature(), ProcessHandle.current().pid(), startMillis, World.WIDTH, World.HEIGHT, Creatures.NAMES);
+        return new Server(Quarkus.class.getPackage().getImplementationVersion(), Runtime.version().feature(), ProcessHandle.current().pid(), startMillis, garden.gpuMillis(), Start.AOT_CACHE, World.WIDTH, World.HEIGHT, Creatures.NAMES);
     }
 
     @GET

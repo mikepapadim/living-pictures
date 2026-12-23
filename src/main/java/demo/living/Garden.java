@@ -25,6 +25,7 @@ public class Garden {
 
     private final ConcurrentLinkedQueue<Consumer<World>> wishes = new ConcurrentLinkedQueue<>();
     private final CopyOnWriteArraySet<Consumer<byte[]>> watching = new CopyOnWriteArraySet<>();
+    private volatile long gpuMillis;
     private volatile Status status = new Status(false, "", "", 0, 0, 0, 0);
     private volatile int speed = 1;
     private volatile boolean open = true;
@@ -55,6 +56,7 @@ public class Garden {
         try (var world = new World(Creatures.NAMES.size(), "/living.safetensors")) {
             world.live(1); // compiles the rule for the GPU; later steps replay it
             String device = JitnnRuntime.backend() != Backend.TORNADO ? "CPU, slowly: jitNN found no GPU" : JitnnRuntime.onMetal() ? "GPU (Metal)" : JitnnRuntime.onCuda() ? "GPU (CUDA)" : "GPU";
+            gpuMillis = Start.millis();
             LOG.infof("the cells live on the %s after %d ms", device, (System.nanoTime() - begin) / 1_000_000);
             plantAll(world);
             double millis = 0;
@@ -119,6 +121,11 @@ public class Garden {
 
     void leave(Consumer<byte[]> page) {
         watching.remove(page);
+    }
+
+    /** From the start of the JVM to the first result of the network; 0 until then. */
+    long gpuMillis() {
+        return gpuMillis;
     }
 
     Status status() {

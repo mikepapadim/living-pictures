@@ -86,13 +86,21 @@ const speed = () => send(`speed ${$('pause').ariaPressed === 'true' ? 0 : $('fas
 toggle('pause', speed); toggle('fast', speed); toggle('dots', on => { showDots = on; });
 $('all').onclick = () => send('all'); $('clear').onclick = () => { send('clear'); hint('Pick a creature and click the ground'); };
 
+// how this start went; the GPU's part comes a little later
+let started = false;
+async function facts() {
+  const server = await (await fetch('/api/server')).json(), s = ms => (ms / 1000).toFixed(2);
+  started = server.gpuMillis > 0;
+  $('server-facts').textContent = `Java ${server.java}, page after ${s(server.startMillis)} s, ${started ? `GPU after ${s(server.gpuMillis)} s` : 'GPU starting'}, ${server.aotCache ? 'with' : 'without'} Leyden AOT cache`;
+  return server;
+}
+
 function connect() {
   socket = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/world`);
   socket.binaryType = 'arraybuffer';
   socket.onopen = async () => {
-    const {version, java, startMillis, pid} = await (await fetch('/api/server')).json();
-    $('server').className = 'server'; $('server-name').textContent = `Quarkus ${version} is running`;
-    $('server-facts').textContent = `Java ${java}, started in ${(startMillis / 1000).toFixed(2)} s, process ${pid}`; speed();
+    const {version} = await facts();
+    $('server').className = 'server'; $('server-name').textContent = `Quarkus ${version} is running`; speed();
   };
   socket.onmessage = ({data}) => { newest = new Uint8Array(data); };
   socket.onclose = () => { $('server').className = 'server down'; $('server-name').textContent = 'Quarkus has stopped'; $('server-facts').textContent = 'waiting for it to come back'; $('speed').textContent = ''; setTimeout(connect, 1500); };
@@ -102,6 +110,7 @@ let ready = false;
 setInterval(async () => {
   if (socket.readyState !== WebSocket.OPEN) return;
   try {
+    if (!started) await facts();
     const s = await (await fetch('/api/status')).json();
     if (s.ready && !ready) { ready = true; hint('Drag through a creature and watch it heal'); }
     if (s.problem) hint(`It cannot run here: ${s.problem}`);
